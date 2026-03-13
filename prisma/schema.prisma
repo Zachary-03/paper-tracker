@@ -1,0 +1,39 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Subscription {
+  id        Int      @id @default(autoincrement())
+  keyword   String
+  category  String?
+  createdAt DateTime @default(now())
+}
+
+model Paper {
+  id          Int      @id @default(autoincrement())
+  arxivId     String   @unique
+  title       String
+  authors     String
+  abstract    String
+  published   DateTime
+  pdfUrl      String
+  category    String?
+  createdAt   DateTime @default(now())
+  favorites   Favorite[]
+}
+
+model Favorite {
+  id        Int      @id @default(autoincrement())
+  paperId   Int
+  paper     Paper    @relation(fields: [paperId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([paperId])
+}
